@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 5: Metodologías de Desarrollo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* Fondo Blanco Puro */
+            color: #212529; /* Texto Oscuro */
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .slide-container {
+            width: 95%;
+            height: 90%;
+            background-color: #f8f9fa; /* Gris muy claro */
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            box-sizing: border-box;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid #dee2e6;
+            position: relative;
+        }
+
+        .active {
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* TIPOGRAFÍA GIGANTE */
+        h1 {
+            font-size: 3.5rem;
+            color: #0d6efd; /* Azul Táctico */
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #495057;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        p, ul, ol {
+            font-size: 2.2rem; /* Letra muy grande */
+            line-height: 1.5;
+            text-align: left;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        li {
+            margin-bottom: 20px;
+            padding-left: 15px;
+        }
+
+        /* ELEMENTOS VISUALES */
+        .box {
+            background-color: white;
+            border-left: 15px solid #0d6efd;
+            padding: 30px;
+            margin: 20px auto;
+            width: 85%;
+            font-size: 2rem;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 0 10px;
+            border-radius: 5px;
+        }
+
+        /* GRÁFICOS CSS */
+        .waterfall-box {
+            background: #cfe2ff;
+            border: 2px solid #0d6efd;
+            padding: 15px;
+            width: 60%;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .agile-circle {
+            width: 200px;
+            height: 200px;
+            border: 8px dashed #198754;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #198754;
+            animation: spin 20s linear infinite;
+        }
+
+        .scrum-role {
+            background: #d1e7dd;
+            color: #0f5132;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            width: 80%;
+        }
+
+        .kanban-board {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        .kanban-col {
+            width: 30%;
+            height: 200px;
+            background: #e9ecef;
+            border-top: 5px solid #0d6efd;
+            padding: 10px;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* CONTROLES */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background-color: #212529;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+        button:disabled { background-color: #adb5bd; cursor: not-allowed; }
+
+        .page-number {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BLOQUE 1: INTRODUCCIÓN Y FUNDAMENTOS (Viernes 12:30 - 13:15) -->
+
+    <!-- Slide 1 -->
+    <div class="slide-container active">
+        <h1>ACTIVIDAD 5</h1>
+        <h2>Identificación de Metodologías</h2>
+        <div style="font-size: 8rem;">⚙️</div>
+        <p style="text-align:center;">Unidad 1 - Análisis de Requerimientos</p>
+        <div class="page-number">1 / 46</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide-container">
+        <h1>INTRODUCCIÓN</h1>
+        <p>Ya sabemos qué quiere el cliente (Requerimientos).</p>
+        <p>Ya sabemos cómo se ve (Diagramas).</p>
+        <h2 style="color:#d63384;">Ahora... ¿CÓMO nos organizamos para construirlo?</h2>
+        <div class="page-number">2 / 46</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide-container">
+        <h1>DEFINICIÓN DE METODOLOGÍA</h1>
+        <div class="box">
+            <p>Es un conjunto de:</p>
+            <ul>
+                <li><strong>Filosofías</strong> (Forma de pensar).</li>
+                <li><strong>Fases</strong> (Pasos a seguir).</li>
+                <li><strong>Reglas</strong> (Qué se permite y qué no).</li>
+            </ul>
+        </div>
+        <div class="page-number">3 / 46</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide-container">
+        <h1>EL CAOS SIN MÉTODO</h1>
+        <p>Sin metodología, el desarrollo de software es:</p>
+        <ul>
+            <li>❌ "A ver qué sale".</li>
+            <li>❌ "Yo programo esto y tú aquello, luego vemos si pega".</li>
+            <li>❌ Fechas de entrega incumplidas.</li>
+        </ul>
+        <div class="page-number">4 / 46</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide-container">
+        <h1>EL CICLO DE VIDA (SDLC)</h1>
+        <p>Todo software, sin importar el método, pasa por esto:</p>
+        <ol>
+            <li><strong>Análisis</strong> (¿Qué?).</li>
+            <li><strong>Diseño</strong> (¿Cómo?).</li>
+            <li><strong>Codificación</strong> (Construcción).</li>
+            <li><strong>Pruebas</strong> (Control de Calidad).</li>
+            <li><strong>Mantenimiento</strong> (Soporte).</li>
+        </ol>
+        <div class="page-number">5 / 46</div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide-container">
+        <h1>LA GRAN GUERRA</h1>
+        <div style="display:flex; width:100%; justify-content:space-around;">
+            <div style="width:45%; background:#e9ecef; padding:20px; border-radius:10px;">
+                <h2 style="color:#495057;">TRADICIONALES</h2>
+                <p>Estructuradas, Rígidas, "Plan-Driven".</p>
+                <div style="font-size:4rem;">🏛️</div>
+            </div>
+            <div style="width:45%; background:#e9ecef; padding:20px; border-radius:10px;">
+                <h2 style="color:#198754;">ÁGILES</h2>
+                <p>Flexibles, Iterativas, "Value-Driven".</p>
+                <div style="font-size:4rem;">🏃</div>
+            </div>
+        </div>
+        <div class="page-number">6 / 46</div>
+    </div>
+
+    <!-- BLOQUE 2: METODOLOGÍAS TRADICIONALES (Viernes 13:15 - 14:00) -->
+
+    <!-- Slide 7 -->
+    <div class="slide-container">
+        <h1 style="color:#0d6efd;">1. MODELO EN CASCADA</h1>
+        <h2>(Waterfall)</h2>
+        <p>Es el modelo más antiguo.</p>
+        <p>Funciona como una caída de agua: <strong>No puedes volver a subir</strong>.</p>
+        <div class="page-number">7 / 46</div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide-container">
+        <h1>FASES DE CASCADA</h1>
+        <div class="waterfall-box">1. REQUISITOS</div>
+        <div class="waterfall-box" style="margin-left:10%;">2. DISEÑO</div>
+        <div class="waterfall-box" style="margin-left:20%;">3. IMPLEMENTACIÓN</div>
+        <div class="waterfall-box" style="margin-left:30%;">4. PRUEBAS</div>
+        <div class="waterfall-box" style="margin-left:40%;">5. MANTENIMIENTO</div>
+        <div class="page-number">8 / 46</div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide-container">
+        <h1>REGLA DE ORO (CASCADA)</h1>
+        <div class="box" style="border-left-color: #dc3545;">
+            <p><strong>"Congelamiento de Requisitos"</strong></p>
+            <p>Una vez que el cliente firma el análisis, NO SE PUEDE CAMBIAR NADA hasta el final.</p>
+        </div>
+        <div class="page-number">9 / 46</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide-container">
+        <h1>VENTAJAS DE CASCADA</h1>
+        <ul>
+            <li>✅ Fácil de entender y gestionar.</li>
+            <li>✅ Funciona bien si el cliente sabe EXACTAMENTE lo que quiere.</li>
+            <li>✅ La documentación es exhaustiva.</li>
+        </ul>
+        <div class="page-number">10 / 46</div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide-container">
+        <h1>DESVENTAJAS DE CASCADA</h1>
+        <ul>
+            <li>❌ El cliente ve el producto hasta el final (meses o años después).</li>
+            <li>❌ Si hubo un error en el paso 1, corregirlo en el paso 4 cuesta una fortuna.</li>
+            <li>❌ Poca flexibilidad.</li>
+        </ul>
+        <div class="page-number">11 / 46</div>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class="slide-container">
+        <h1>EJEMPLO REAL: CASCADA</h1>
+        <h2>Construcción de un Edificio</h2>
+        <p>No puedes decidir poner una ventana en el sótano cuando ya vas por el quinto piso.</p>
+        <p><strong>En Software:</strong> Sistemas Bancarios, Sistemas Médicos Críticos.</p>
+        <div class="page-number">12 / 46</div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide-container">
+        <h1>2. MODELO EN ESPIRAL</h1>
+        <h2>Evolución de la Cascada</h2>
+        <div style="font-size:6rem;">🌀</div>
+        <p>Se enfoca en la <strong>Gestión de Riesgos</strong>.</p>
+        <div class="page-number">13 / 46</div>
+    </div>
+
+    <!-- Slide 14 -->
+    <div class="slide-container">
+        <h1>FUNCIONAMIENTO ESPIRAL</h1>
+        <p>No es una línea recta, son ciclos:</p>
+        <ol>
+            <li>Determinar Objetivos.</li>
+            <li>Analizar Riesgos (¿Qué puede salir mal?).</li>
+            <li>Desarrollar y Probar.</li>
+            <li>Planificar el siguiente ciclo.</li>
+        </ol>
+        <div class="page-number">14 / 46</div>
+    </div>
+
+    <!-- Slide 15 -->
+    <div class="slide-container">
+        <h1>¿CUÁNDO USAR ESPIRAL?</h1>
+        <div class="box">
+            <p>Cuando el proyecto es <strong>GRANDE</strong> y <strong>PELIGROSO</strong>.</p>
+            <p>Ejemplo: Software para cohetes de la NASA, Sistemas de control de tráfico aéreo.</p>
+        </div>
+        <div class="page-number">15 / 46</div>
+    </div>
+
+    <!-- Slide 16 -->
+    <div class="slide-container">
+        <h1>3. MODELO INCREMENTAL</h1>
+        <p>En lugar de entregar TODO al final, entregamos por pedazos.</p>
+        <p><strong>Ejemplo:</strong></p>
+        <ul>
+            <li>Entrega 1: Módulo de Ventas.</li>
+            <li>Entrega 2: Módulo de Compras.</li>
+            <li>Entrega 3: Contabilidad.</li>
+        </ul>
+        <div class="page-number">16 / 46</div>
+    </div>
+
+    <!-- BLOQUE 3: METODOLOGÍAS ÁGILES (Viernes 14:00 - 15:30) -->
+
+    <!-- Slide 17 -->
+    <div class="slide-container">
+        <h1>EL CAMBIO DE PARADIGMA</h1>
+        <p>En los 90s, el software fallaba mucho. Los métodos rígidos no servían para internet.</p>
+        <h2 style="color:#198754;">Nace el AGILISMO.</h2>
+        <div class="page-number">17 / 46</div>
+    </div>
+
+    <!-- Slide 18 -->
+    <div class="slide-container">
+        <h1>MANIFIESTO ÁGIL (2001)</h1>
+        <div class="box" style="border-left-color: #198754; font-style: italic;">
+            <p>"Valoramos más el <span class="highlight">software funcionando</span> que la documentación extensiva."</p>
+            <p>"Valoramos más la <span class="highlight">respuesta ante el cambio</span> que seguir un plan."</p>
+        </div>
+        <div class="page-number">18 / 46</div>
+    </div>
+
+    <!-- Slide 19 -->
+    <div class="slide-container">
+        <h1>4. SCRUM</h1>
+        <h2>El Rey del Ágil</h2>
+        <div style="font-size:6rem;">🏉</div>
+        <p>Scrum no es un proceso, es un <strong>MARCO DE TRABAJO</strong> (Framework).</p>
+        <div class="page-number">19 / 46</div>
+    </div>
+
+    <!-- Slide 20 -->
+    <div class="slide-container">
+        <h1>LOS 3 PILARES DE SCRUM</h1>
+        <ol>
+            <li><strong>Transparencia:</strong> Todos saben qué pasa.</li>
+            <li><strong>Inspección:</strong> Revisamos el trabajo seguido.</li>
+            <li><strong>Adaptación:</strong> Si algo está mal, lo cambiamos YA.</li>
+        </ol>
+        <div class="page-number">20 / 46</div>
+    </div>
+
+    <!-- Slide 21 -->
+    <div class="slide-container">
+        <h1>ROLES EN SCRUM (El Equipo)</h1>
+        <p>En Scrum no hay "Jefes", hay roles:</p>
+        <div class="scrum-role">1. PRODUCT OWNER (Dueño del Producto)</div>
+        <div class="scrum-role">2. SCRUM MASTER (El Facilitador)</div>
+        <div class="scrum-role">3. DEVELOPMENT TEAM (El Equipo)</div>
+        <div class="page-number">21 / 46</div>
+    </div>
+
+    <!-- Slide 22 -->
+    <div class="slide-container">
+        <h1>EL PRODUCT OWNER</h1>
+        <ul>
+            <li>Es la voz del cliente.</li>
+            <li>Decide <strong>QUÉ</strong> se hace.</li>
+            <li>Gestiona la "Lista de Deseos" (Product Backlog).</li>
+            <li>No programa, prioriza.</li>
+        </ul>
+        <div class="page-number">22 / 46</div>
+    </div>
+
+    <!-- Slide 23 -->
+    <div class="slide-container">
+        <h1>EL SCRUM MASTER</h1>
+        <ul>
+            <li>No es el jefe del equipo.</li>
+            <li>Es un "Líder Servicial".</li>
+            <li>Su trabajo es quitar obstáculos (reuniones inútiles, falta de acceso).</li>
+            <li>Asegura que se cumpla Scrum.</li>
+        </ul>
+        <div class="page-number">23 / 46</div>
+    </div>
+
+    <!-- Slide 24 -->
+    <div class="slide-container">
+        <h1>EL TEAM</h1>
+        <ul>
+            <li>Son los que construyen.</li>
+            <li>Son <strong>AUTO-ORGANIZADOS</strong>.</li>
+            <li>Multidisciplinarios (Analistas, Devs, QA).</li>
+            <li>Deciden <strong>CÓMO</strong> se hace.</li>
+        </ul>
+        <div class="page-number">24 / 46</div>
+    </div>
+
+    <!-- Slide 25 -->
+    <div class="slide-container">
+        <h1>EL CORAZÓN: EL SPRINT</h1>
+        <div class="agile-circle">SPRINT</div>
+        <p>Es un ciclo de tiempo fijo (2 a 4 semanas).</p>
+        <p>Al final de cada Sprint, debe haber un <strong>Software Funcionando</strong>.</p>
+        <div class="page-number">25 / 46</div>
+    </div>
+
+    <!-- Slide 26 -->
+    <div class="slide-container">
+        <h1>EVENTOS DE SCRUM (1/2)</h1>
+        <p><strong>Sprint Planning:</strong> Reunión inicial. Se decide qué se hará en este sprint.</p>
+        <p><strong>Daily Scrum:</strong> Reunión diaria de 15 min. (De pie).</p>
+        <div class="box">
+            <p>1. ¿Qué hice ayer?</p>
+            <p>2. ¿Qué haré hoy?</p>
+            <p>3. ¿Qué me bloquea?</p>
+        </div>
+        <div class="page-number">26 / 46</div>
+    </div>
+
+    <!-- Slide 27 -->
+    <div class="slide-container">
+        <h1>EVENTOS DE SCRUM (2/2)</h1>
+        <p><strong>Sprint Review:</strong> Al final del sprint. Se muestra el software al cliente (Demo).</p>
+        <p><strong>Sprint Retrospective:</strong> El equipo analiza qué hizo mal y cómo mejorar para la próxima.</p>
+        <div class="page-number">27 / 46</div>
+    </div>
+
+    <!-- Slide 28 -->
+    <div class="slide-container">
+        <h1>ARTEFACTOS DE SCRUM</h1>
+        <ul>
+            <li><strong>Product Backlog:</strong> Todo lo que el cliente quiere (Lista gigante).</li>
+            <li><strong>Sprint Backlog:</strong> Lo que vamos a hacer en ESTE mes.</li>
+            <li><strong>Incremento:</strong> El software terminado y entregable.</li>
+        </ul>
+        <div class="page-number">28 / 46</div>
+    </div>
+
+    <!-- BLOQUE 4: KANBAN Y XP (Viernes 15:30 - 16:15) -->
+
+    <!-- Slide 29 -->
+    <div class="slide-container">
+        <h1>5. KANBAN</h1>
+        <h2>Visualización del Flujo</h2>
+        <p>Inventado por Toyota.</p>
+        <p>No tiene Sprints, es un <strong>Flujo Continuo</strong>.</p>
+        <div class="page-number">29 / 46</div>
+    </div>
+
+    <!-- Slide 30 -->
+    <div class="slide-container">
+        <h1>EL TABLERO KANBAN</h1>
+        <div class="kanban-board">
+            <div class="kanban-col">PENDIENTE<br>📄 📄 📄</div>
+            <div class="kanban-col">EN CURSO<br>🔨 🔨</div>
+            <div class="kanban-col">HECHO<br>✅ ✅</div>
+        </div>
+        <div class="page-number">30 / 46</div>
+    </div>
+
+    <!-- Slide 31 -->
+    <div class="slide-container">
+        <h1>PRINCIPIOS KANBAN</h1>
+        <ul>
+            <li><strong>Visualizar el trabajo:</strong> Todos ven el tablero.</li>
+            <li><strong>Limitar el WIP:</strong> (Work In Progress). No empezar muchas cosas a la vez.</li>
+            <li><strong>Gestionar el flujo:</strong> Identificar cuellos de botella.</li>
+        </ul>
+        <div class="page-number">31 / 46</div>
+    </div>
+
+    <!-- Slide 32 -->
+    <div class="slide-container">
+        <h1>¿CUÁNDO USAR KANBAN?</h1>
+        <div class="box">
+            <p>Ideal para <strong>Soporte Técnico</strong> o Mantenimiento.</p>
+            <p>Cuando las tareas llegan de improviso y no se pueden planear a 2 semanas.</p>
+        </div>
+        <div class="page-number">32 / 46</div>
+    </div>
+
+    <!-- Slide 33 -->
+    <div class="slide-container">
+        <h1>6. PROGRAMACIÓN EXTREMA (XP)</h1>
+        <h2>Extreme Programming</h2>
+        <p>Es una metodología ágil centrada en la <strong>Calidad del Código</strong>.</p>
+        <div class="page-number">33 / 46</div>
+    </div>
+
+    <!-- Slide 34 -->
+    <div class="slide-container">
+        <h1>PRÁCTICAS DE XP</h1>
+        <ul>
+            <li><strong>Programación en Parejas:</strong> Dos devs, una computadora.</li>
+            <li><strong>TDD:</strong> Escribir la prueba antes que el código.</li>
+            <li><strong>Refactorización:</strong> Mejorar el código constantemente.</li>
+            <li><strong>Cliente in-situ:</strong> El cliente trabaja con el equipo.</li>
+        </ul>
+        <div class="page-number">34 / 46</div>
+    </div>
+
+    <!-- Slide 35 -->
+    <div class="slide-container">
+        <h1>RESUMEN DEL DÍA</h1>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <div style="width:45%; background:#e9ecef; padding:10px;"><strong>CASCADA:</strong> Rígido, paso a paso.</div>
+            <div style="width:45%; background:#e9ecef; padding:10px;"><strong>ESPIRAL:</strong> Riesgos.</div>
+            <div style="width:45%; background:#d1e7dd; padding:10px;"><strong>SCRUM:</strong> Sprints, Roles.</div>
+            <div style="width:45%; background:#d1e7dd; padding:10px;"><strong>KANBAN:</strong> Tablero, Flujo.</div>
+        </div>
+        <div class="page-number">35 / 46</div>
+    </div>
+
+    <!-- Slide 36 -->
+    <div class="slide-container">
+        <h1>FIN DE SESIÓN (VIERNES)</h1>
+        <div style="font-size:6rem;">⏸️</div>
+        <h2>Descansen, tropa.</h2>
+        <p>El lunes veremos cómo ELEGIR la correcta y cerraremos la Unidad 1.</p>
+        <div class="page-number">36 / 46</div>
+    </div>
+
+    <!-- BLOQUE 5: SESIÓN DEL LUNES (REPASO Y SELECCIÓN) -->
+
+    <!-- Slide 37 -->
+    <div class="slide-container">
+        <h1>BIENVENIDOS (SESIÓN LUNES)</h1>
+        <h2>Objetivo: Selección de Metodología</h2>
+        <p>Ya conocemos las armas. Ahora aprenderemos cuál usar en cada misión.</p>
+        <div class="page-number">37 / 46</div>
+    </div>
+
+    <!-- Slide 38 -->
+    <div class="slide-container">
+        <h1>LA MATRIZ DE SELECCIÓN</h1>
+        <p>Para elegir, hazte estas preguntas:</p>
+        <ol>
+            <li>¿Están claros los requisitos?</li>
+            <li>¿El cliente va a cambiar de opinión?</li>
+            <li>¿Qué tan crítico es el error?</li>
+            <li>¿Qué tan experto es el equipo?</li>
+        </ol>
+        <div class="page-number">38 / 46</div>
+    </div>
+
+    <!-- Slide 39 -->
+    <div class="slide-container">
+        <h1>ESCENARIO 1: EL BANCO</h1>
+        <div class="box">
+            <p><strong>Proyecto:</strong> Core Bancario.</p>
+            <p><strong>Requisitos:</strong> Fijos por ley.</p>
+            <p><strong>Riesgo:</strong> Altísimo.</p>
+        </div>
+        <h2 style="color:#0d6efd;">ELECCIÓN: CASCADA</h2>
+        <div class="page-number">39 / 46</div>
+    </div>
+
+    <!-- Slide 40 -->
+    <div class="slide-container">
+        <h1>ESCENARIO 2: LA STARTUP</h1>
+        <div class="box">
+            <p><strong>Proyecto:</strong> Nueva Red Social.</p>
+            <p><strong>Requisitos:</strong> Desconocidos.</p>
+            <p><strong>Cambios:</strong> Constantes.</p>
+        </div>
+        <h2 style="color:#198754;">ELECCIÓN: SCRUM</h2>
+        <div class="page-number">40 / 46</div>
+    </div>
+
+    <!-- Slide 41 -->
+    <div class="slide-container">
+        <h1>ESCENARIO 3: MANTENIMIENTO</h1>
+        <div class="box">
+            <p><strong>Proyecto:</strong> Corregir errores en sistema actual.</p>
+            <p><strong>Flujo:</strong> Llegan tickets todos los días.</p>
+        </div>
+        <h2 style="color:#fd7e14;">ELECCIÓN: KANBAN</h2>
+        <div class="page-number">41 / 46</div>
+    </div>
+
+    <!-- Slide 42 -->
+    <div class="slide-container">
+        <h1>ACTIVIDAD FINAL: DEBATE</h1>
+        <p>Dividiremos la clase en 2 bandos:</p>
+        <div style="display:flex; gap:20px; justify-content:center;">
+            <div style="font-size:3rem;">🛡️ TRADICIONALES</div>
+            <div style="font-size:3rem;">⚔️ ÁGILES</div>
+        </div>
+        <p>Yo daré un caso, ustedes defienden su método.</p>
+        <div class="page-number">42 / 46</div>
+    </div>
+
+    <!-- Slide 43 -->
+    <div class="slide-container">
+        <h1>CASO DE DEBATE</h1>
+        <div class="box" style="background:#e2e3e5;">
+            <p>"Una empresa quiere lanzar un videojuego. Tienen fecha límite estricta para Navidad, pero quieren ir probando si la jugabilidad es divertida."</p>
+        </div>
+        <p>¿Quién gana?</p>
+        <div class="page-number">43 / 46</div>
+    </div>
+
+    <!-- Slide 44 -->
+    <div class="slide-container">
+        <h1>VALIDACIÓN (A6 y A7)</h1>
+        <p>Recuerden que la metodología incluye <strong>VALIDAR</strong> con el cliente.</p>
+        <p>En Cascada se valida al final.</p>
+        <p>En Scrum se valida cada 2 semanas (Sprint Review).</p>
+        <div class="page-number">44 / 46</div>
+    </div>
+
+    <!-- Slide 45 -->
+    <div class="slide-container">
+        <h1>PREPARACIÓN PARA EXAMEN</h1>
+        <p>El próximo día cerramos la Unidad 1.</p>
+        <p>Repasen: Instrumentos (A1), Requerimientos (A3), Diagramas (A4) y Metodologías (A5).</p>
+        <div class="page-number">45 / 46</div>
+    </div>
+
+    <!-- Slide 46 -->
+    <div class="slide-container">
+        <h1>FIN DE LA UNIDAD 1</h1>
+        <div style="font-size: 8rem;">🎓</div>
+        <h2>¡Misión Cumplida!</h2>
+        <div class="page-number">46 / 46</div>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>Anterior</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Siguiente</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+
+            slides[currentSlide].classList.add('active');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") changeSlide(1);
+            if (event.key === "ArrowLeft") changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
