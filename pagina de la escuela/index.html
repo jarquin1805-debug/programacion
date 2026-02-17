@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escuela de Talentos Arturo Angarita</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height:1.6;
+}
+
+/* NAV */
+nav{
+    background:#0b3d91;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    background:url('https://via.placeholder.com/1400x500') center/cover;
+    color:white;
+    text-align:center;
+    padding:120px 20px;
+}
+.hero h1{
+    font-size:40px;
+}
+.btn{
+    background:#ff9800;
+    color:white;
+    padding:12px 25px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+/* SECCIONES */
+section{
+    padding:50px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Escuela de Talentos y Recreativo Arturo Angarita</h2>
+    <div>
+        <a href="#about">Nosotros</a>
+        <a href="#programas">Programas</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Formando talentos, transformando vidas</h1>
+    <p>Programas deportivos e inclusivos para niños y jóvenes</p>
+    <a class="btn" href="#contacto">Contáctanos</a>
+</div>
+
+<!-- NOSOTROS -->
+<section id="about">
+    <h2>Quiénes somos</h2>
+    <p>
+        La Escuela de Talentos Arturo Angarita trabaja en la formación deportiva,
+        inclusión social y desarrollo integral de niños y jóvenes mediante programas
+        educativos y recreativos como Futismo y FutDown.
+    </p>
+</section>
+
+<!-- PROGRAMAS -->
+<section id="programas">
+    <h2>Nuestros Programas</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Futismo</h3>
+            <p>Programa inclusivo para niños con TEA y discapacidad motora.</p>
+        </div>
+
+        <div class="card">
+            <h3>FutDown</h3>
+            <p>Desarrollo deportivo y social para jóvenes con síndrome de Down.</p>
+        </div>
+
+        <div class="card">
+            <h3>Escuela de Talentos</h3>
+            <p>Formación futbolística integral para niños y adolescentes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p>escuelaarturoangarita@gmail.com</p>
+    <p>WhatsApp: +5058454-4662</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Escuela de Talentos y Recreativo Arturo Angarita</p>
+</footer>
+
+</body>
+</html>
