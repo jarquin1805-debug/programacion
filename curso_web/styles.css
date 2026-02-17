@@ -1,0 +1,324 @@
+/* styles.css - estilos básicos */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+header { text-align: center; margin-bottom: 20px;  }
+
+nav ul { display: flex; gap: 10px; justify-content: center; list-style: none; margin-bottom: 20px; :hover{background-color: #333; color:#fff
+}}
+nav a { text-decoration: none; padding: 8px 12px; border-radius: 4px; background-color: #eee;} 
+
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.grid img { width: 100%; height: 250; object-fit: cover; border-radius: 8px block; transition: transform 0.3s} 
+form input, form textarea { width: 100%; padding: 8px; margin-top: 6px; margin-bottom: 10px; }
+footer { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #555; }
+
+@media (max-width: 768px) {
+.grid
+ { grid-template-columns: 1fr; }
+nav ul { flex-direction: column; gap: 6px; }
+}/* Efecto para las imágenes de la galería */
+.grid img {
+    transition: transform 0.3s; /* Prepara la animación */
+    border-radius: 8px;         /* Bordes redondeados modernos */
+}
+
+.grid img:hover {
+    transform: scale(1.05);     /* Zoom sutil */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Sombra 3D */
+    opacity: 0.9;               /* Un toque de transparencia */
+}
+
+/* Fondo oscuro detrás del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Oscuro profundo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* La caja del mensaje */
+.modal-box {
+  background: #fff;
+  padding: 40px;
+  text-align: center;
+  border-radius: 4px; /* Bordes rectos y limpios */
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal-body h2 {
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.modal-body p {
+  font-style: italic;
+  color: #555;
+  margin: 20px 0;
+}
+
+/* Botón estilo Arjona */
+.btn-arjona {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 1px;
+}
+
+.btn-arjona:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+
+.hero {
+  position: relative;
+  height: 420px;
+  background: url("niebla.jpg") center/cover no-repeat,
+              radial-gradient(circle at center, #111 40%, #000 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* capa oscura suave */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+/* contenido encima */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* efecto luz proyectada en letras */
+.hero h1 {
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 25px rgba(255,255,255,0.4),
+    0 0 60px rgba(255,255,255,0.2);
+}
+
+/* subtítulo más poético */
+.subtitle {
+  margin-top: 12px;
+  font-style: italic;
+  color: #ddd;
+}
+
+/* navegación */
+nav a {
+  margin: 0 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+
+
+
+.about {
+  padding: 60px 20px;
+  background: #0c0c0c;
+}
+
+.about-card {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  gap: 25px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 25px;
+  color: white;
+}
+
+.about-card img {
+  width: 220px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+
+.about {
+  background: linear-gradient(180deg,#0b0b0b,#111);
+  padding: 70px 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Imagen */
+.about-img img {
+  width: 300px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Contenido */
+.about-content {
+  flex: 1;
+}
+
+.about-content h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.about-text {
+  line-height: 1.7;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+/* Ficha info */
+.about-info {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Cita */
+blockquote {
+  font-style: italic;
+  border-left: 4px solid #888;
+  padding-left: 15px;
+  color: #bbb;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media(max-width: 800px){
+  .about-container{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-info{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+.contact {
+  background: #f7f7f7;
+  padding: 60px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+}
+
+/* FORMULARIO */
+.form-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-box input,
+.form-box textarea {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.form-box textarea {
+  height: 120px;
+  resize: none;
+}
+
+.form-box button {
+  width: 150px;
+  padding: 12px;
+  border: none;
+  background: #3c2601;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.form-box button:hover {
+  background: #181002;
+}
+
+/* INFO */
+.info-box {
+  flex: 1;
+}
+
+.info-box h4 {
+  color: #4f3407;
+}
+
+.info-box h2 {
+  margin: 10px 0;
+}
+
+.info-item {
+  margin: 12px 0;
+  font-weight: bold;
+}
+
+.social {
+  margin-top: 20px;
+}
+
+.icons {
+  color: #29241d;
+  font-size: 22px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px){
+  .contact-container{
+    flex-direction: column;
+  }
+}

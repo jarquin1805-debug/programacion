@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Arjona - Portafolio</title>
+    <link rel="stylesheet"
+    href="styles.css">
+</head>
+<body>
+    <!-- Realizacion del modal -->
+     <div id="modalArjona" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+    <iframe id="odysee-iframe" style="width:100%; aspect-ratio:16 / 9;" src="https://odysee.com/%24/embed/%40AgusiaMusic%3Ac%2Fricardo-arjona-sin-ti...-sin-mi-432-hz%3A6?t=50&r=35G3vCVyfL21L2y3NgRuymzsS95rekds&autoplay=true&muted=true" allowfullscreen></iframe>
+    </div>
+    <div class="modal-body">
+      <h2><b>¡Bienvenido al Rincón!</b> <br> <b><i>Arjoniano</i></b></h2>
+      <p>"Entre el pecado y el milagro hay una canción..."</p>
+      <small>Historias, acordes y filosofía.</small>
+    </div>
+    <div class="modal-footer">
+      <button onclick="entrarAlBlog()" class="btn-arjona">Acompáñanos a ver...</button>
+    </div>
+  </div>
+</div>
+    <!-- Cerrando el modal -->
+    <header class="hero">
+        <div class="content">
+        <h1>Édgar Ricardo Arjona Morales</h1>
+        <i><strong><p>Un rincon para los que saben que entre el pecado y el milagro hay una canción. <br>
+        Historias, acordes y la filosofia de un cantautor que prefiere la luz de una vela al brillo  <br>
+    de la fama.</p></strong></i>
+</div>
+    </header>
+<nav>
+    <ul>
+        <li><a href="#sobre">Sobre mí</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+</nav>
+<main>
+   <section class="about">
+  <div class="about-card">
+    <img src="images\ea075f7a440a6b30abef7d20030fcc2e.jpg" alt="Imagen">
+    
+    <div class="about-text">
+      <h2>Sobre mí</h2>  
+      <p class="about-text">
+        Guatemalteco de nacimiento y viajero por elección. 
+        Más que músico, recolector de historias que habitan en los pasillos 
+        de lo cotidiano. Entre metáforas y acordes, la música se convierte 
+        en un puente entre lo íntimo y lo universal.
+      </p>
+
+      <!-- Ficha rápida -->
+      <div class="about-info">
+        <div><strong>Origen:</strong> Guatemala</div>
+        <div><strong>Profesión:</strong> Cantautor</div>
+        <div><strong>Género:</strong> Pop latino / Balada</div>
+        <div><strong>Instrumento:</strong> Guitarra</div>
+      </div>
+
+      <!-- Cita destacada -->
+      <blockquote>
+        “La música es la excusa; la historia es el verdadero viaje.”
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+    <section id="galeria">
+        <h2>Galería</h2>
+    <div class="grid">
+<!-- imágenes aquí -->
+        <img src="images/descarga (4).jfif" alt="Obra 1" />
+        <img src="images/descarga.jfif" alt="Obra 2" />
+        <img src="images/images.jfif" alt="Obra 3" />
+        <img src="images/images (1).jfif" alt="Obra 4" />
+        <img src="images/images (3).jfif" alt="Obra 5" />
+        <img src="images/images (2).jfif" alt="Obra 6" />
+        <img src="images/images (5).jfif" alt="Obra 7" />
+        <img src="images/images (6).jfif" alt="Obra 8" />
+        <img src="images/images (4).jfif    " alt="Obra 9" />
+
+    </div>
+</section>
+    <section class="contact">
+  <div class="contact-container">
+
+    <!-- FORMULARIO -->
+    <div class="form-box">
+      <input type="text" placeholder="Escribe tu nombre">
+      <input type="email" placeholder="Correo">
+      <textarea placeholder="Dejanos un mensaje"></textarea>
+      <button>Enviar</button>
+    </div>
+
+    <!-- INFO CONTACTO -->
+    <div class="info-box">
+      <h4>Contactanos</h4>
+      <h2>Escribenos</h2>
+
+      <p>
+        Si una historia te encontró en medio del ruido, o una canción te dejó algo que decir, este espacio está abierto. Escríbeme... que las palabras también viajan.
+      </p>
+
+      <div class="info-item">
+        📞 <span>llamanos</span>
+      </div>
+
+      <div class="info-item">
+        ✉️ <span>nuestro correo</span>
+      </div>
+
+      <div class="info-item">
+        📍 <span>Próximo Concierto</span>
+      </div>
+
+      <div class="social">
+        <span>Siguenos</span>
+        <div class="icons">
+          ● ● ● ●
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+    <footer>
+        <p>© 2026 Ricardo Arjona</p>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+  function entrarAlBlog() {
+    // 1. Cerramos el modal
+    document.getElementById('modalArjona').style.display = 'none';
+
+    // 2. Disparamos el confeti estilo concierto
+    var duration = 3 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+      // Colores elegantes: Blanco, Plata, Gris oscuro
+      confetti({
+        particleCount: 3,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#ffffff', '#C0C0C0', '#333333']
+      });
+      confetti({
+        particleCount: 3,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#ffffff', '#C0C0C0', '#333333']
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }());
+  }
+</script>
+</body>
+</html>
